@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang chủ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+  <!-- Weather Panel -->
+  <div id="weather-container"></div>
+
+  <!-- Nút chọn Greenhouse / Barn -->
+  <div class="home-buttons">
+    <button class="home-btn" id="btn_greenhouse">
+      <img src="assets/greenhouse_label.png" alt="">
+    </button>
+    <button class="home-btn" id="btn_barn">
+      <img src="assets/barn_label.png" alt="">
+    </button>
+  </div>
+
+  <script>
+    // nạp weather.html vào #weather-container
+    fetch("weather.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("weather-container").innerHTML = html;
+      });
+
+    // điều hướng
+    document.getElementById("btn_greenhouse").addEventListener("click", () => {
+      window.location.href = "greenhouse.html";
+    });
+    document.getElementById("btn_barn").addEventListener("click", () => {
+      window.location.href = "barn.html";
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
