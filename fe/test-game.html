@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farm Game - Test Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="position: fixed; top: 10px; right: 10px; background: red; color: white; padding: 10px; border-radius: 5px; z-index: 9999;">
+        🧪 TEST MODE - API thời tiết không hoạt động
+    </div>
+    
+    <div class="game-stats-panel">
+        <div class="stat-item">
+            <span class="stat-icon">💰</span>
+            <span class="stat-label">Tiền:</span>
+            <span class="stat-value" id="money">100</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">⭐</span>
+            <span class="stat-label">Level:</span>
+            <span class="stat-value" id="level">1</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">📊</span>
+            <span class="stat-label">XP:</span>
+            <span class="stat-value" id="xp">0</span>
+        </div>
+    </div>
+
+    <div class="home-buttons">
+        <button class="home-btn" onclick="testGreenhouse()">
+            🌱 Test Nhà Kính
+        </button>
+        <button class="home-btn" onclick="testBarn()">
+            🐄 Test Chuồng Gia súc
+        </button>
+    </div>
+
+    <div class="game-instructions">
+        <h3>🎮 Test Mode:</h3>
+        <p>• Game sẽ sử dụng dữ liệu thời tiết giả lập</p>
+        <p>• Vẫn có đầy đủ tính năng game</p>
+        <p>• Để có dữ liệu thật, cài đặt requests và chạy API</p>
+    </div>
+
+    <script src="game-system.js"></script>
+    <script>
+        function testGreenhouse() {
+            alert('Chuyển đến module nhà kính để test các tính năng!');
+            window.location.href = 'greenhouse.html';
+        }
+        
+        function testBarn() {
+            alert('Chuyển đến module chuồng gia súc để test các tính năng!');
+            window.location.href = 'barn.html';
+        }
+    </script>
+</body>
+</html>
+

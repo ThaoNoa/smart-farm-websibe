@@ -1,5 +1,20 @@
 console.log("Barn page init");
 
+// Game reward system
+const addGameReward = (action, module = 'barn') => {
+  if (typeof window.addGameReward === "function") {
+    const reward = window.addGameReward(action, module);
+    return reward;
+  }
+  return { points: 10, money: 5 };
+};
+
+const notify = (msg) => {
+  if (typeof window.showGameNotification === "function") return window.showGameNotification(msg);
+  if (typeof window.showNotification === "function") return window.showNotification(msg);
+  try { alert(msg); } catch (e) { console.log("Notify:", msg); }
+};
+
 // ================= Feed Mixing =================
 const btnFeedMixing = document.getElementById("btn_feed_mixing");
 const feedMixingImg = document.getElementById("feedMixingImg");
@@ -8,7 +23,13 @@ if (btnFeedMixing && feedMixingImg) {
   btnFeedMixing.addEventListener("click", async () => {
     feedMixingImg.style.display = "block";
     await doAction("barn", "feed_mixing");
-    showNotification("Thức ăn đã được trộn!");
+    
+    const reward = addGameReward("feed_mixing");
+    if (reward.penalty) {
+      notify(`⚠️ ${reward.penaltyReason} ${reward.money}💰 ${reward.points}⭐`, 'error');
+    } else {
+      notify(`Thức ăn đã được trộn! +${reward.money}💰 +${reward.points}⭐`);
+    }
 
     setTimeout(() => {
       feedMixingImg.style.display = "none";
@@ -60,7 +81,14 @@ if (saveDrinkingTime && drinkingTime && drinkingOverlayImg) {
     const time = drinkingTime.value;
     if (time) {
       await doAction("barn", "auto_drinking");
-      showNotification(`Uống nước tự động lúc ${time}`);
+      
+      const reward = addGameReward("auto_drinking");
+      if (reward.penalty) {
+        notify(`⚠️ ${reward.penaltyReason} ${reward.money}💰 ${reward.points}⭐`, 'error');
+      } else {
+        notify(`Uống nước tự động lúc ${time} +${reward.money}💰 +${reward.points}⭐`);
+      }
+      
       drinkingPopup.style.display = "none";
       drinkingOverlayImg.style.display = "none";
     } else {
@@ -95,7 +123,10 @@ if (saveConveyorTime && conveyorTime && conveyorOverlayImg) {
     const time = conveyorTime.value;
     if (time) {
       await doAction("barn", "auto_conveyor");
-      showNotification(`Băng tải cho ăn tự động lúc ${time}`);
+      
+      const reward = addGameReward("auto_conveyor");
+      notify(`Băng tải cho ăn tự động lúc ${time} +${reward.money}💰 +${reward.points}⭐`);
+      
       conveyorPopup.style.display = "none";
       conveyorOverlayImg.style.display = "none";
     } else {
@@ -113,7 +144,9 @@ if (btnHeatingLight && heatingLightOverlay) {
     const isVisible = heatingLightOverlay.style.display === "block";
     heatingLightOverlay.style.display = isVisible ? "none" : "block";
     await doAction("barn", "heating_light");
-    showNotification(isVisible ? "Tắt đèn sưởi" : "Bật đèn sưởi");
+    
+    const reward = addGameReward("heating_light");
+    notify(`${isVisible ? "Tắt đèn sưởi" : "Bật đèn sưởi"} +${reward.money}💰 +${reward.points}⭐`);
   });
 }
 
@@ -125,7 +158,9 @@ if (btnShower && showerOverlay) {
   btnShower.addEventListener("click", async () => {
     showerOverlay.style.display = "block";
     await doAction("barn", "shower");
-    showNotification("Đã bật hệ thống tắm!");
+    
+    const reward = addGameReward("shower");
+    notify(`Đã bật hệ thống tắm! +${reward.money}💰 +${reward.points}⭐`);
 
     setTimeout(() => {
       showerOverlay.style.display = "none";

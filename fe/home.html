@@ -4,8 +4,28 @@
   <meta charset="UTF-8">
   <title>Trang chủ</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game-styles.css">
 </head>
 <body class="home">
+  <!-- Game Stats Panel -->
+  <div class="game-stats-panel">
+    <div class="stat-item">
+      <span class="stat-icon">💰</span>
+      <span class="stat-label">Tiền:</span>
+      <span class="stat-value" id="money">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">⭐</span>
+      <span class="stat-label">Level:</span>
+      <span class="stat-value" id="level">1</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">📊</span>
+      <span class="stat-label">XP:</span>
+      <span class="stat-value" id="xp">0</span>
+    </div>
+  </div>
+
   <!-- Weather Panel -->
   <div id="weather-container"></div>
 
@@ -13,10 +33,20 @@
   <div class="home-buttons">
     <button class="home-btn" id="btn_greenhouse">
       <img src="assets/greenhouse_label.png" alt="">
+      <div class="game-info">🌱 Nhà kính<br><small>Trồng trọt & Chăm sóc</small></div>
     </button>
     <button class="home-btn" id="btn_barn">
       <img src="assets/barn_label.png" alt="">
+      <div class="game-info">🐄 Chuồng gia súc<br><small>Chăn nuôi & Quản lý</small></div>
     </button>
+  </div>
+
+  <!-- Game Instructions -->
+  <div class="game-instructions">
+    <h3>🎮 Hướng dẫn chơi:</h3>
+    <p>• Quan sát thời tiết và thực hiện hành động phù hợp</p>
+    <p>• Nhận tiền và XP khi chăm sóc đúng cách</p>
+    <p>• Thời tiết thay đổi sẽ ảnh hưởng đến hiệu quả</p>
   </div>
 
   <!-- Nút quay lại về menu chính -->
@@ -43,6 +73,7 @@
     });
   </script>
 
+  <script src="game-system.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

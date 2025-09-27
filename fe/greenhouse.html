@@ -5,8 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Greenhouse UI</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="game-styles.css">
 </head>
 <body>
+  <!-- Game Stats Panel -->
+  <div class="game-stats-panel">
+    <div class="stat-item">
+      <span class="stat-icon">💰</span>
+      <span class="stat-label">Tiền:</span>
+      <span class="stat-value" id="money">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">⭐</span>
+      <span class="stat-label">Level:</span>
+      <span class="stat-value" id="level">1</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">📊</span>
+      <span class="stat-label">XP:</span>
+      <span class="stat-value" id="xp">0</span>
+    </div>
+  </div>
+
   <div id="weather-container"></div>
 
   <script>
@@ -80,6 +100,7 @@
   </button>
 
   <!-- Scripts -->
+  <script src="game-system.js"></script>
   <script src="script.js"></script>
   <script src="greenhouse.js"></script>
 </body>

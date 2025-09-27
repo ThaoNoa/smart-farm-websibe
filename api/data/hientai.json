@@ -1,0 +1,14 @@
+{
+  "thanh_pho": "Ninh Bình",
+  "nguon": "NASA GMAO Model via Open-Meteo",
+  "thoi_gian_cap_nhat": "2025-09-28 01:21:49",
+  "du_lieu_hien_tai": {
+    "thoi_gian": "2025-09-28T01:00",
+    "nhiet_do": 26.0,
+    "luong_mua": 0.6,
+    "gio_toc_do": 4.7,
+    "gio_huong": "Bắc",
+    "ma_thoi_tiet": 80,
+    "mo_ta_thoi_tiet": "Mưa rào nhẹ"
+  }
+}

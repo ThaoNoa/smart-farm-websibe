@@ -4,6 +4,7 @@
     console.log("initGreenhouse");
 
     const notify = (msg) => {
+      if (typeof window.showGameNotification === "function") return window.showGameNotification(msg);
       if (typeof window.showNotification === "function") return window.showNotification(msg);
       try { alert(msg); } catch (e) { console.log("Notify:", msg); }
     };
@@ -14,6 +15,15 @@
       } else {
         console.warn("doAction not defined yet:", module, action);
       }
+    };
+    
+    // Game reward system
+    const addGameReward = (action, module = 'greenhouse') => {
+      if (typeof window.addGameReward === "function") {
+        const reward = window.addGameReward(action, module);
+        return reward;
+      }
+      return { points: 10, money: 5 };
     };
 
     // helper schedule if needed (kept simple)
@@ -35,7 +45,13 @@ if (btnCurtain && curtainOverlay) {
     const isOpen = curtainOverlay.style.display === "block";
     curtainOverlay.style.display = isOpen ? "none" : "block";
     await callAction("greenhouse", "toggle_curtain");
-    notify(isOpen ? "Đã đóng rèm!" : "Đã mở rèm!");
+    
+    const reward = addGameReward("toggle_curtain");
+    if (reward.penalty) {
+      notify(`⚠️ ${reward.penaltyReason} ${reward.money}💰 ${reward.points}⭐`, 'error');
+    } else {
+      notify(`${isOpen ? "Đã đóng rèm!" : "Đã mở rèm!"} +${reward.money}💰 +${reward.points}⭐`);
+    }
   });
 }
 
@@ -47,23 +63,39 @@ if (btnHeatingLight && lightOverlay) {
   let mode = 0; // 0 = tắt, 1 = bình thường, 2 = mạnh
 
   btnHeatingLight.addEventListener("click", async () => {
+    let action = "";
+    let message = "";
+    
     if (mode === 0) {
       // Bật ở mức bình thường
       lightOverlay.style.display = "block";
       lightOverlay.style.opacity = 0.2;
       mode = 1;
-      await callAction("greenhouse", "heating_light_normal");
+      action = "heating_light_normal";
+      message = "Đã bật đèn sưởi mức bình thường!";
+      await callAction("greenhouse", action);
     } else if (mode === 1) {
       // Chuyển sang mức mạnh
       lightOverlay.style.display = "block";
       lightOverlay.style.opacity = 0.5;
       mode = 2;
-      await callAction("greenhouse", "heating_light_strong");
+      action = "heating_light_strong";
+      message = "Đã tăng đèn sưởi lên mức mạnh!";
+      await callAction("greenhouse", action);
     } else {
       // Tắt
       lightOverlay.style.display = "none";
       mode = 0;
-      await callAction("greenhouse", "heating_light_off");
+      action = "heating_light_off";
+      message = "Đã tắt đèn sưởi!";
+      await callAction("greenhouse", action);
+    }
+    
+    const reward = addGameReward(action);
+    if (reward.penalty) {
+      notify(`⚠️ ${reward.penaltyReason} ${reward.money}💰 ${reward.points}⭐`, 'error');
+    } else {
+      notify(`${message} +${reward.money}💰 +${reward.points}⭐`);
     }
   });
 }
@@ -74,7 +106,13 @@ if (btnHeatingLight && lightOverlay) {
     if (btnIrrigation) {
       btnIrrigation.addEventListener("click", async () => {
         await callAction("greenhouse", "irrigate");
-        notify("Đã tưới nước!");
+        
+        const reward = addGameReward("irrigate");
+        if (reward.penalty) {
+          notify(`⚠️ ${reward.penaltyReason} ${reward.money}💰 ${reward.points}⭐`, 'error');
+        } else {
+          notify(`Đã tưới nước! +${reward.money}💰 +${reward.points}⭐`);
+        }
       });
     }
 
@@ -83,7 +121,9 @@ if (btnHeatingLight && lightOverlay) {
     if (btnFertilizer) {
       btnFertilizer.addEventListener("click", async () => {
         await callAction("greenhouse", "fertilize");
-        notify("Đã bón phân!");
+        
+        const reward = addGameReward("fertilize");
+        notify(`Đã bón phân! +${reward.money}💰 +${reward.points}⭐`);
       });
     }
 
