@@ -132,6 +132,46 @@ body.barn-page {
 
   pointer-events: none;
 }
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("assets/curtain_overlay.png") no-repeat center center;
+  background-size: cover;
+
+  display: none;      /* ẩn mặc định */
+  z-index: 1;         /* thấp hơn weather panel & button */
+
+pointer-events: none; /* click xuyên qua */
+
+}
+
+/* giữ weather panel + button cao hơn overlay */
+.weather-panel {
+  position: absolute;
+  z-index: 10;
+}
+
+.button-group {
+  position: absolute;
+  z-index: 20;
+}
+
+.light-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 223, 100, 0.25); /* vàng nhạt */
+  display: none;
+  z-index: 1; 
+  pointer-events: none; /* không chặn click */
+}
+
 
 /* ===== Button column ===== */
 .button-group{
@@ -206,6 +246,139 @@ body.barn-page {
   font-size: 14px;
   text-align: center;
 }
+
+.reset-group {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 10px;
+  z-index: 3000;
+}
+
+.reset-group button {
+  width: 120px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+.reset-group button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.reset-group button:active {
+  transform: scale(0.95);
+}
+
+
+.light-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("assets/btn_light.png") no-repeat center center;
+  background-size: cover;
+
+  display: none;       /* ẩn mặc định */
+  z-index: 1;          /* thấp hơn button & weather */
+  pointer-events: none; /* không chặn click */
+  opacity: 0.5;        /* mặc định sáng 50% */
+}
+
+
+.irrigation-noti {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 120px;
+  background: url("assets/noti_label.png") no-repeat center center;
+  background-size: contain;
+  display: none; /* ẩn mặc định */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+.irrigation-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.fertilizer-noti {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 120px;
+  background: url("assets/noti_label.png") no-repeat center center;
+  background-size: contain;
+  display: none; /* ẩn mặc định */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+.fertilizer-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.noti-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 400px;
+  height: 200px;
+  background: url("assets/noti_label.png") no-repeat center center;
+  background-size: contain;
+
+  display: none;            /* ẩn mặc định */
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;            /* nổi trên cùng */
+}
+
+.noti-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  width: 70%;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
 
 .light-inner {
   position: absolute;
@@ -383,4 +556,123 @@ body.barn {
 }
 .back-btn:hover {
   background: rgba(255,255,255,0.2);
+}
+
+/* ===== Intro overlay & main menu (Smart Farm) ===== */
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#introOverlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* không chặn click lên Skip */
+}
+
+#skipIntroBtn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10000;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Main menu */
+.menu-root {
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(180deg,#f8fff6,#e8f7ef);
+}
+.menu-header {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #2a5d2b;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+.menu-container {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* left video area */
+.left-video {
+  flex: 2;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ddd;
+  min-height: 360px;
+}
+.left-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* right column buttons */
+.right-buttons {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.menu-btn {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #4caf50;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.menu-btn:hover { transform: translateY(-2px); }
+
+/* small screens */
+@media (max-width:900px){
+  .menu-container{ flex-direction:column; }
+  .right-buttons{ flex-direction:row; flex-wrap:wrap; justify-content:center;}
+  .menu-btn { flex: 1 1 45%; }
+  .left-video { min-height:220px; }
+}
+
+.back-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4caf50;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1000;
+}
+.back-btn img {
+  width: 20px;
+  height: 20px;
+}
+.back-btn:hover {
+  background: #45a049;
 }

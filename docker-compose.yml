@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  smartfarm-db:
+    image: mysql:8.0
+    container_name: smartfarm-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: weather_db
+      MYSQL_USER: smartfarm
+      MYSQL_PASSWORD: farm123
+    ports:
+      - "3306:3306"
+    volumes:
+      - smart-farm_db_data:/var/lib/mysql
+
+  smartfarm-api:
+    build: ./api   # thư mục có Dockerfile cho API
+    container_name: smartfarm-api
+    restart: always
+    environment:
+      DB_HOST: smartfarm-db
+      DB_PORT: 3306
+      DB_USER: smartfarm
+      DB_PASSWORD: farm123
+      DB_NAME: weather_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - smartfarm-db
+
+volumes:
+  smart-farm_db_data:

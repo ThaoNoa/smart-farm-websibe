@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <head>
+  <meta charset="UTF-8">
+  <title>Barn Control</title>
+
+  <!-- existing -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- THÊM: barn-specific styles -->
+  <link rel="stylesheet" href="barn.css">
+
+  <!-- THÊM: barn-specific JS, defer để chạy sau khi DOM parse xong -->
+  <script src="barn.js" defer></script>
+</head>
+
+</head>
+<body class="barn">
+  <div id="weather-container"></div>
+
+<script>
+  fetch("weather.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("weather-container").innerHTML = html;
+
+      // Nạp script để gọi BE
+      const script = document.createElement("script");
+      script.src = "weather.js";
+      document.body.appendChild(script);
+    });
+</script>
+
+
+  <!-- Barn Title -->
+  <div class="barn-title"></div>
+
+  <!-- Buttons (2 cột) -->
+  <div class="button-grid">
+    <button id="btn_feed_mixing" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Feed Mixing</span>
+    </button>
+
+
+    <button id="btn_auto_conveyor" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Automatic Conveyor Feeding</span>
+
+    </button>
+    <button id="btn_ventilation" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Ventilation Fan</span>
+    </button>
+    <button id="btn_heating_light" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Heating Light</span>
+    </button>
+    <button id="btn_auto_drinking" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Automatic Drinking System</span>
+    </button>
+    <button id="btn_auto_shower" class="control-btn">
+      <img src="assets/btn_buttonbarn.png" alt="">
+      <span>Automatic Shower</span>
+    </button>
+  </div>
+
+<!-- Feed Mixing background -->
+<div id="feedMixingImg" class="feed-mixing-img"></div>
+
+<!-- Ventilation Fan Notification -->
+<div class="fan-control" id="fanControl">
+  <div class="fan-inner">
+    <h3>Ventilation Fan</h3>
+    <label for="fanSpeed">Fan Speed:</label>
+    <select id="fanSpeed">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+    <button id="closeFanControl" class="close-btn">×</button>
+  </div>
+</div>
+
+<div id="drinkingOverlay" class="overlay-drinking"></div>
+
+<!-- Automatic Drinking System Popup -->
+<div id="drinkingPopup" class="popup">
+  <button class="close-btn" id="closeDrinkingPopup">×</button>
+  <div class="popup-inner">
+    <h2>Automatic Drinking System</h2>
+    <label for="drinkingTime">Set time (HH:MM):</label>
+    <input type="time" id="drinkingTime">
+    <button id="saveDrinkingTime" class="save-btn">Save</button>
+  </div>
+</div>
+
+<!-- Ảnh overlay Automatic Drinking -->
+<div id="drinkingOverlayImg" class="drinking-overlay"></div>
+
+<!-- Automatic Conveyor Feeding Popup -->
+<div id="conveyorPopup" class="popup">
+  <button class="close-btn" id="closeConveyorPopup">×</button>
+  <div class="popup-inner">
+    <h2>Automatic Conveyor Feeding</h2>
+    <label for="conveyorTime">Set time (HH:MM):</label>
+    <input type="time" id="conveyorTime">
+    <button id="saveConveyorTime" class="save-btn">Save</button>
+  </div>
+</div>
+
+<!-- Ảnh overlay Automatic Conveyor Feeding -->
+<div id="conveyorOverlayImg" class="conveyor-overlay"></div>
+
+<!-- Heating Light Overlay -->
+<div id="heatingLightOverlay" class="heating-overlay"></div>
+
+<!-- Automatic Shower Overlay -->
+<div id="showerOverlay" class="shower-overlay"></div>
+
+
+    <button id="btn_back_home" class="back-btn">
+        <img src="assets/back_button.png" alt="Quay lại">
+        <span>Quay lại</span>
+    </button>
+  <script>
+    // Load weather panel
+    fetch("weather.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("weather-container").innerHTML = html;
+      });
+  </script>
+
+  <!-- THÊM: barn-specific JS -->
+<!-- script chung -->
+<script src="script.js"></script>
+
+<!-- script riêng cho barn -->
+<script src="barn.js" defer></script>
+
+</body>
+</html>
