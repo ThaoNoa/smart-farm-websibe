@@ -1,0 +1,196 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            /* Nền động */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            transition: background 2s ease; 
+        }
+        
+        /* CSS cho Chu kỳ Ngày/Đêm (Nền Body) */
+        .time-đêm { background: linear-gradient(to bottom, #0D0D1A, #1A237E); color: #f0f0f0; }
+        .time-sáng { background: linear-gradient(to bottom, #87CEEB, #E0F7FA); }
+        .time-trưa { background: linear-gradient(to bottom, #4FC3F7, #FFFDE7); } 
+        .time-chiều { background: linear-gradient(to bottom, #FF8A65, #FFD54F); }
+        .time-tối { background: linear-gradient(to bottom, #1A237E, #455A64); color: #f0f0f0; }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin-top: 20px;
+            position: relative; 
+        }
+        
+        h1 { text-align: center; color: #2E7D32; margin-bottom: 20px; font-size: 2.5rem; }
+        
+        #difficulty-display, #money-display, #day-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        /* KHU VỰC THÔNG TIN PHỤ */
+        .side-info-group {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 15px;
+            margin-bottom: 20px; 
+            justify-content: center; 
+        }
+        .info-box { 
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            min-width: 120px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-left: 5px solid;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .info-box h3 {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        #weather-info { border-left-color: #03A9F4; }
+        #temp-control-box { border-left-color: #E91E63; }
+        #cow-feeling-info { border-left-color: #FFC107; }
+
+        .heater-controls {
+            margin-top: 5px;
+        }
+        .heater-controls .action-btn {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        /* Hết CSS mới */
+
+
+        .farm-area {
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 2s ease;
+        }
+
+        .farm-sáng { background-color: #8BC34A; }
+        .farm-trưa { background-color: #A5D6A7; }
+        .farm-chiều { background-color: #FFA726; }
+        .farm-tối { background-color: #37474F; }
+        .farm-đêm { background-color: #263238; }
+        .cow { font-size: 100px; margin-bottom: 20px; transition: transform 0.5s; }
+        .cow.happy { transform: scale(1.1); }
+        .cow.sick { transform: scale(0.9) rotate(-5deg); opacity: 0.8; }
+        .game-area { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        @media (max-width: 768px) { .game-area { grid-template-columns: 1fr; } }
+        .stats-area { background-color: #E8F5E9; border-radius: 10px; padding: 15px; }
+        .stat { margin-bottom: 15px; display: flex; align-items: center; }
+        .stat-label { width: 120px; font-weight: bold; }
+        .stat-bar { flex-grow: 1; height: 20px; background-color: #ddd; border-radius: 10px; overflow: hidden; margin: 0 10px; }
+        .stat-fill { height: 100%; border-radius: 10px; transition: width 0.5s; }
+        .hunger .stat-fill { background-color: #FF9800; }
+        .thirst .stat-fill { background-color: #2196F3; }
+        .health .stat-fill { background-color: #4CAF50; }
+        .happiness .stat-fill { background-color: #9C27B0; }
+        .quality .stat-fill { background-color: #FFD700; } /* Màu vàng Gold cho Quality */
+        .stat-value { width: 40px; text-align: right; font-weight: bold; }
+        .actions { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; /* Tăng lên 3 cột */
+            gap: 10px; 
+            margin-top: 20px; 
+        }
+        @media (max-width: 768px) {
+            .actions { 
+                grid-template-columns: 1fr 1fr; 
+            }
+        }
+
+        /* Bổ sung CSS cho nút Sưởi và Thoát */
+        .action-btn { 
+            padding: 12px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+        }
+        .action-btn.feed { background-color: #FFC107; color: #333; }
+        .action-btn.water { background-color: #03A9F4; color: white; }
+        .action-btn.medicine { background-color: #E91E63; color: white; }
+        .action-btn.play { background-color: #9C27B0; color: white; }
+        .action-btn.work { background-color: #1a7c5c; color: white; }
+        .action-btn.heat { background-color: #FF5722; color: white; }
+        .action-btn.cool { background-color: #4CAF50; color: white; } 
+        .action-btn.exit { background-color: #795548; color: white; } /* CSS cho nút Bán Bò & Thoát */
+
+
+        .action-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
+        .action-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .game-info { margin-top: 20px; padding: 15px; background-color: #FFF3E0; border-radius: 10px; text-align: center; }
+        .message { font-style: italic; margin-top: 10px; min-height: 24px; }
+        
+        .game-over { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.7); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 100; 
+            display: none; 
+        }
+        
+        .game-over-content { 
+            background-color: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            text-align: center; 
+            max-width: 450px; /* Tăng kích thước màn hình kết quả */
+            width: 90%; 
+        }
+        .game-over h2 { color: #F44336; margin-bottom: 15px; }
+        .restart-btn { 
+            padding: 12px 25px; 
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 20px; /* Tăng margin */
+        }

@@ -1,0 +1,233 @@
+/* --- IMPORT FONT HIỆN ĐẠI --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- BIẾN MÀU (CSS VARIABLES) ĐỂ DỄ DÀNG TÙY CHỈNH --- */
+:root {
+    --primary-green: #4CAF50;
+    --dark-green: #388E3C;
+    --light-green: #C8E6C9;
+    --background-card: rgba(255, 255, 255, 0.95);
+    --text-dark: #333;
+    --text-light: #f5f5f5;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+
+    /* Màu cho các chỉ số */
+    --nutrition-color: #A47449;
+    --water-color: #2196F3;
+    --health-color: #E91E63;
+    --growth-color: #9C27B0;
+    --quality-color: #FFC107;
+}
+
+/* --- THIẾT LẬP CƠ BẢN & FONT CHỮ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+    transition: background 2.5s ease-in-out;
+}
+
+/* --- HIỆU ỨNG NỀN ĐỘNG THEO THỜI GIAN --- */
+.time-đêm { background: linear-gradient(to top, #09203f, #537895); color: var(--text-light); }
+.time-sáng { background: linear-gradient(to top, #89f7fe, #66a6ff); }
+.time-trưa { background: linear-gradient(to top, #a1c4fd, #c2e9fb); } 
+.time-chiều { background: linear-gradient(to top, #fbc2eb, #a6c1ee); }
+.time-tối { background: linear-gradient(to top, #2c3e50, #4ca1af); color: var(--text-light); }
+
+/* --- KHUNG CHỨA CHÍNH --- */
+.container {
+    max-width: 980px;
+    width: 100%;
+    background: var(--background-card);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 25px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 { 
+    text-align: center; color: var(--dark-green); margin-bottom: 20px; 
+    font-size: 2.8rem; font-weight: 700;
+}
+
+#difficulty-display, #money-display, #day-display {
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--dark-green); background-color: var(--light-green);
+    padding: 8px 18px; border-radius: 20px;
+}
+
+/* --- KHU VỰC THÔNG TIN PHỤ --- */
+.side-info-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px; 
+}
+@media (max-width: 768px) {
+    .side-info-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-box { 
+    background-color: white; padding: 15px; border-radius: var(--border-radius-md);
+    text-align: center; font-weight: 600;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border-top: 4px solid var(--primary-green);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.info-box h3 {
+    font-size: 0.9rem; color: #777; margin-bottom: 10px; font-weight: 400; text-transform: uppercase;
+}
+#weather-info { border-top-color: #03A9F4; }
+#temp-control-box { border-top-color: #E91E63; }
+#plant-status-info { border-top-color: #FFC107; }
+
+.temp-controls-group {
+    display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
+}
+.control-pair { display: flex; gap: 8px; }
+.control-pair .action-btn { flex: 1; padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+/* --- KHU VỰC TRÒ CHƠI CHÍNH --- */
+.game-area { 
+    display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 25px; margin-top: 20px; 
+}
+@media (max-width: 800px) { .game-area { grid-template-columns: 1fr; } }
+
+.farm-area {
+    border-radius: var(--border-radius-md);
+    display: flex; align-items: center; justify-content: center;
+    transition: background-color 2.5s ease; background-color: var(--light-green);
+}
+
+@keyframes breathing { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+/* [CHỈNH SỬA] Cây to hơn */
+.plant { 
+    font-size: 160px; 
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    animation: breathing 5s ease-in-out infinite;
+}
+.plant.healthy { transform: scale(1.15); filter: drop-shadow(0 0 15px var(--primary-green)); }
+.plant.wilting { transform: scale(0.9) rotate(-7deg); opacity: 0.6; filter: grayscale(50%); animation: none; }
+
+
+/* --- [CHỈNH SỬA] KHU VỰC CHỈ SỐ (STATS) --- */
+.stats-area { 
+    background-color: white; border-radius: var(--border-radius-md); 
+    padding: 20px; box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.stat { 
+    margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+}
+.stat-label { 
+    width: 100px; font-weight: 600; font-size: 0.95rem; flex-shrink: 0; 
+}
+.stat-bar { 
+    flex-grow: 1; height: 18px; background-color: #e0e0e0; 
+    border-radius: 10px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+.stat-fill { 
+    height: 100%; border-radius: 10px; 
+    transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.15) 75%, transparent 75%, transparent);
+    background-size: 40px 40px;
+}
+.stat-value { 
+    width: 45px; text-align: right; font-weight: 700; flex-shrink: 0; 
+}
+
+.nutrition .stat-fill { background-color: var(--nutrition-color); }
+.water .stat-fill { background-color: var(--water-color); }
+.health .stat-fill { background-color: var(--health-color); }
+.growth .stat-fill { background-color: var(--growth-color); }
+.quality .stat-fill { background-color: var(--quality-color); }
+
+#plant-star-rating-container {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+/* --- KHU VỰC NÚT HÀNH ĐỘNG --- */
+.actions { 
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; 
+}
+@media (max-width: 500px) { .actions { grid-template-columns: 1fr 1fr; } }
+
+.action-btn { 
+    padding: 12px; border: none; border-radius: var(--border-radius-md); 
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: all 0.25s ease; color: var(--text-light);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15); border-bottom: 3px solid rgba(0,0,0,0.2);
+}
+.action-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); border-bottom-width: 5px; }
+.action-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 2px 5px rgba(0,0,0,0.15); border-bottom-width: 3px; }
+.action-btn:disabled { opacity: 0.7; cursor: not-allowed; background-color: #BDBDBD !important; color: #757575 !important; }
+
+.action-btn.fertilize { background-color: #795548; }
+.action-btn.water-plant { background-color: #03A9F4; }
+.action-btn.spray { background-color: #f44336; }
+.action-btn.tend { background-color: #FF9800; }
+.action-btn.sell-produce { background-color: var(--primary-green); }
+.action-btn.exit { background-color: #607D8B; }
+
+.control-pair .action-btn { font-weight: 400; color: var(--text-dark); border: 1px solid #ccc; box-shadow: none; }
+.control-pair .action-btn:disabled { background-color: #e0e0e0; opacity: 0.8; }
+.action-btn.heat { background-color: #FFAB91; }
+.action-btn.fan-on { background-color: #80DEEA; }
+.action-btn.curtain-open { background-color: #FFF59D; }
+
+/* --- KHU VỰC THÔNG BÁO --- */
+.game-info { 
+    margin-top: 25px; padding: 15px; background-color: var(--light-green); 
+    border-radius: var(--border-radius-md); text-align: center; 
+}
+.message { 
+    font-style: italic; font-size: 1.1rem; min-height: 28px; 
+    font-weight: 600; color: var(--dark-green); 
+}
+
+/* --- MÀN HÌNH KẾT THÚC GAME --- */
+.game-over { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: none; align-items: center; justify-content: center; 
+    z-index: 100; backdrop-filter: blur(5px);
+}
+.game-over-content { 
+    background-color: white; padding: 40px; border-radius: var(--border-radius-lg); 
+    text-align: center; max-width: 480px; width: 90%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    animation: popup 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes popup { to { transform: scale(1); } }
+.game-over h2 { color: var(--dark-green); margin-bottom: 20px; font-size: 2rem; }
+.restart-btn { 
+    padding: 14px 30px; background-color: var(--primary-green); 
+    color: white; border: none; border-radius: 50px; 
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; 
+    margin-top: 25px; transition: background-color 0.3s ease;
+}
+.restart-btn:hover { background-color: var(--dark-green); }

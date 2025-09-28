@@ -76,6 +76,17 @@
     document.getElementById("btn_barn").addEventListener("click", () => {
       window.location.href = "barn.html";
     });
+    // back button behavior: prefer history.back(), fallback to index
+    (function(){
+      const back = document.getElementById('btn_back_home');
+      if(!back) return;
+      back.addEventListener('click', ()=>{
+        try{
+          if(window.history && window.history.length>1) window.history.back();
+          else window.location.href = 'index.html';
+        }catch(e){ window.location.href = 'index.html'; }
+      });
+    })();
   </script>
 
   <script src="game-system.js"></script>

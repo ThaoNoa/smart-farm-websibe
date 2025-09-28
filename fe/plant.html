@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Trồng Cây - Vườn Ươm Diệu Kỳ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="plant.css">
+</head>
+<body>
+    <h1>Vườn Ươm Diệu Kỳ</h1>
+    <div style="text-align: center; margin-bottom: 20px; display: flex; gap: 10px; justify-content: center;">
+        <div id="day-display">Ngày: 1/1</div>
+        <div id="money-display">💰 Tiền: 400</div>
+        <div id="difficulty-display">Độ Khó: Trung Bình</div>
+    </div>
+    <div class="container">
+        <div class="side-info-group">
+            <div class="info-box" id="weather-info">
+                <h3>Thời tiết</h3>
+                <div class="weather-icon" style="font-size: 2rem;">☀️</div>
+                <div class="weather-text">Nắng</div>
+            </div>
+            <div class="info-box" id="plant-status-info">
+                 <h3>Trạng thái Cây</h3>
+                 <div class="plant-status-icon" style="font-size: 2rem;">😊</div>
+                <div class="plant-status-text">Tươi tốt</div>
+            </div>
+            <div class="info-box" id="temp-control-box">
+                <h3>Nhiệt độ & Ánh sáng</h3>
+                🌡️ <span id="temp-display" style="font-size: 2rem; color: #333;">25°C</span>
+                <div class="temp-controls-group">
+                    <div class="control-pair">
+                        <button class="action-btn heat" data-action="heatOn">🔥 Bật Sưởi (-50)</button>
+                        <button class="action-btn heat-off" data-action="heatOff">🧊 Tắt Sưởi</button>
+                    </div>
+                     <div class="control-pair">
+                        <button class="action-btn fan-on" data-action="fanOn">🌬️ Bật Quạt (-30)</button>
+                        <button class="action-btn fan-off" data-action="fanOff">✖️ Tắt Quạt</button>
+                    </div>
+                    <div class="control-pair">
+                        <button class="action-btn curtain-open" data-action="curtainOpen">☀️ Mở Rèm (-10)</button>
+                        <button class="action-btn curtain-close" data-action="curtainClose">🌙 Đóng Rèm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="game-area">
+            <div class="farm-area" id="farm-area">
+                <div class="plant">🌱</div>
+            </div>
+            <div class="stats-area">
+                <div class="stat nutrition">
+                    <div class="stat-label">Dinh Dưỡng</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 80%;"></div></div>
+                    <div class="stat-value">80%</div>
+                </div>
+                <div class="stat water">
+                    <div class="stat-label">Nước</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 70%;"></div></div>
+                    <div class="stat-value">70%</div>
+                </div>
+                <div class="stat health">
+                    <div class="stat-label">Sức Khỏe</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 90%;"></div></div>
+                    <div class="stat-value">90%</div>
+                </div>
+                <div class="stat growth">
+                    <div class="stat-label">Sinh Trưởng</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 60%;"></div></div>
+                    <div class="stat-value">60%</div>
+                </div>
+                <div class="stat quality">
+                    <div class="stat-label">Chất Lượng</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%;"></div></div>
+                    <div class="stat-value">100%</div>
+                </div>
+                <div id="plant-star-rating-container">
+                    <div id="plant-star-rating">⭐⭐⭐⭐⭐</div> 
+                </div>
+                <div class="actions">
+                    <button class="action-btn fertilize" data-action="fertilize">🌿 Bón Phân (50)</button> 
+                    <button class="action-btn water-plant" data-action="waterPlant">💧 Tưới Nước (30)</button>
+                    <button class="action-btn spray" data-action="spray">💊 Phun Thuốc (100)</button>
+                    <button class="action-btn tend" data-action="tend">❤️ Chăm Sóc (10)</button>
+                    <button class="action-btn sell-produce" data-action="sellProduce">💰 Bán Sản Phẩm</button>
+                    <button class="action-btn exit" data-action="exit">🚪 Thu Hoạch</button> 
+                </div>
+            </div>
+        </div>
+        <div class="game-info">
+            <p id="game-time" style="font-weight: bold; font-size: 1.1rem; color: #555;">Thời gian: 00:00</p>
+            <p class="message">...</p>
+        </div>
+    </div>
+    <div class="game-over">
+        <div class="game-over-content">
+            <h2 id="final-result-title">Game Over!</h2>
+            <p id="game-over-reason">Lý do: Sức khỏe cây quá thấp.</p>
+            <button class="restart-btn">Chơi Lại</button>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Server-side PHP may inject these; provide safe client-side fallbacks
+        let fetchedWeatherScenario = [];
+        let initialErrorMessage = null;
+        try {
+            if (window.__PHP_INJECTED_DATA__) {
+                fetchedWeatherScenario = window.__PHP_INJECTED_DATA__.weather || [];
+                initialErrorMessage = window.__PHP_INJECTED_DATA__.error || null;
+            }
+        } catch (e) {
+            console.warn('No server-injected data found for plant page; using defaults.');
+        }
+        const gameDifficultyID = 2; 
+        const TOTAL_DAYS = 1; 
+        const HOURS_PER_DAY = 24; 
+        const REAL_SECONDS_PER_GAME_HOUR = 3; 
+        const GAME_LOOP_INTERVAL = REAL_SECONDS_PER_GAME_HOUR * 1000; 
+        const HEATER_BONUS_TEMP = 5; 
+        const HEATER_INIT_COST = 50;
+        const HEATER_HOURLY_COST = 25;
+        const FAN_BONUS_TEMP = -5;
+        const FAN_INIT_COST = 30;
+        const FAN_HOURLY_COST = 15;
+        const CURTAIN_INIT_COST = 10;
+        const CURTAIN_HOURLY_COST = 5;
+        const SUNLIGHT_GROWTH_BONUS = 2.5;
+        const BASE_HARVEST_VALUE = 400; 
+        const STAT_VALUE_MULTIPLIER = 8; 
+        const QUALITY_DEGRADATION_PER_EFFECT = 10;
+        const BASE_INFECTION_CHANCE = 0.05;
+        const NIGHT_INFECTION_CHANCE = 0.10;
+        const COLD_WET_INFECTION_BONUS = 0.20;
+        const MAX_INFECTION_COUNT = 3;
+        const WEATHER_MAPPING = {'Nhiều mây': 'cloudy', 'Nắng': 'sunny', 'Mưa': 'rainy', 'Mưa nhẹ': 'rainy', 'Gió': 'windy', 'Trời trong': 'perfect', 'Nóng': 'hot', 'Tuyết': 'cold', 'Mưa rào nhẹ': 'rainy', 'Mưa dông': 'rainy', 'Ít mây': 'perfect', 'Không xác định': 'cloudy', 'Giông bão': 'rainy' };
+        const TIME_RANGES = {'Đêm': { start: 0, end: 6 }, 'Sáng': { start: 6, end: 10 }, 'Trưa': { start: 10, end: 14 }, 'Chiều': { start: 14, end: 18 }, 'Tối': { start: 18, end: 24 } };
+        const gameStoryAndSettings = { 2: { name: 'Trung Bình', statDecreaseRate: 2.5, initialMoney: 400, workProfit: 120, plantMinTemp: 18, plantMaxTemp: 32, tempScenario: [ 20, 20, 19, 20, 21, 22, 24, 26, 28, 30, 33, 35, 36, 34, 32, 30, 28, 26, 24, 22, 21, 20, 20, 20 ] } };
+        const currentConfig = gameStoryAndSettings[gameDifficultyID];
+        const actionCosts = { fertilize: 50, waterPlant: 30, spray: 100, tend: 10, sellProduce: -currentConfig.workProfit };
+        const gameState = { money: currentConfig.initialMoney, day: 1, gameHour: 0, stats: { nutrition: 80, water: 70, health: 90, growth: 60, quality: 100 }, weather: { type: 'sunny', name: 'Đang tải...', icon: '⌛' }, currentTemp: 25, baseTemp: 25, isHeaterOn: false, isFanOn: false, isCurtainOpen: false, infectionCount: 0, currentMessage: initialErrorMessage || `Bắt đầu chăm sóc cây!`, gameOver: false };
+        const plantElement = document.querySelector('.plant');
+        const weatherIcon = document.querySelector('.weather-icon');
+        const weatherText = document.querySelector('.weather-text');
+        const plantStatusIcon = document.querySelector('.plant-status-icon');
+        const plantStatusText = document.querySelector('.plant-status-text');
+        const messageElement = document.querySelector('.message');
+        const gameOverScreen = document.querySelector('.game-over');
+        const finalResultTitle = document.getElementById('final-result-title');
+        const restartButton = document.querySelector('.restart-btn');
+        const moneyDisplayEl = document.getElementById('money-display');
+        const gameTimeEl = document.getElementById('game-time');
+        const dayDisplayEl = document.getElementById('day-display');
+        const tempDisplayEl = document.getElementById('temp-display');
+        const plantStarRatingEl = document.getElementById('plant-star-rating');
+        let gameLoopInterval;
+        function initGame() { Object.assign(gameState, { money: currentConfig.initialMoney, day: 1, gameHour: 0, stats: { nutrition: 80, water: 70, health: 90, growth: 60, quality: 100 }, isHeaterOn: false, isFanOn: false, isCurtainOpen: false, infectionCount: 0, gameOver: false }); gameOverScreen.style.display = 'none'; clearInterval(gameLoopInterval); updateWeatherAndTemp(0); if (initialErrorMessage) { gameState.currentMessage = initialErrorMessage; } gameLoopInterval = setInterval(gameLoop, GAME_LOOP_INTERVAL); updateAllUI(); }
+        function getStarRating(quality) { const q = Math.round(quality); if (q >= 90) return '⭐⭐⭐⭐⭐'; if (q >= 70) return '⭐⭐⭐⭐'; if (q >= 50) return '⭐⭐⭐'; if (q >= 30) return '⭐⭐'; if (q >= 1) return '⭐'; return '❌'; }
+        function calculateHarvestValue(isEndOfDay) { const { health, quality } = gameState.stats; if (health <= 0 || quality <= 0) return 0; const statsSum = Object.values(gameState.stats).reduce((a, b) => a + b, 0); const statsAverage = statsSum / Object.keys(gameState.stats).length; const baseValue = BASE_HARVEST_VALUE + (statsAverage * STAT_VALUE_MULTIPLIER); const qualityMultiplier = 0.5 + (quality / 100); const timeMultiplier = isEndOfDay ? 1.2 : 0.8; return Math.round(baseValue * qualityMultiplier * timeMultiplier); }
+        function gameOver(reason, isWin, isHarvest = false, isEndOfDay = false) { gameState.gameOver = true; clearInterval(gameLoopInterval); let finalTitle = isWin ? "🎉 THU HOẠCH THÀNH CÔNG! 🎉" : "Game Over!"; let harvestValue = 0; let finalMoney = gameState.money; if (isWin || isHarvest) { harvestValue = calculateHarvestValue(isEndOfDay); finalMoney += harvestValue; finalTitle = "💰 KẾT QUẢ VỤ MÙA 💰"; reason = isEndOfDay ? `Bạn đã hoàn thành 24 giờ chăm sóc! Hoa màu được thu hoạch với giá trị cao nhất: <b>${harvestValue}</b> tiền.` : `Bạn quyết định thu hoạch sớm. Giá trị thu hoạch là: <b>${harvestValue}</b> tiền.`; } finalResultTitle.textContent = finalTitle; document.getElementById('game-over-reason').innerHTML = `${reason}<br><br>Chất lượng hoa màu: <b>${getStarRating(gameState.stats.quality)}</b> (${Math.round(gameState.stats.quality)}%)<br>Tổng tiền cuối cùng: <b>${finalMoney}</b>`; gameOverScreen.style.display = 'flex'; }
+        function checkGameOver() { if (gameState.gameOver) return; const reasons = { "Bạn đã phá sản!": gameState.money < 0, "Cây đã chết vì thiếu sức khỏe!": gameState.stats.health <= 0, "Cây đã chết vì thiếu dinh dưỡng!": gameState.stats.nutrition <= 0, "Cây đã chết vì thiếu nước!": gameState.stats.water <= 0, "Chất lượng hoa màu quá thấp!": gameState.stats.quality <= 0, "Cây bị bệnh quá nặng và đã chết!": gameState.infectionCount >= MAX_INFECTION_COUNT }; for (const reason in reasons) { if (reasons[reason]) { gameOver(reason, false); return; } } }
+        function advanceGameHour() { if (gameState.gameOver) return; gameState.gameHour++; if (gameState.gameHour >= HOURS_PER_DAY) { gameOver("Hoàn thành 24 giờ chăm sóc!", true, true, true); return; } updateWeatherAndTemp(gameState.gameHour); }
+        function updateWeatherAndTemp(hour) { const hourIndex = hour % HOURS_PER_DAY; const useApiData = fetchedWeatherScenario.length >= HOURS_PER_DAY; let rawTemp; if (useApiData) { const hourData = fetchedWeatherScenario[hourIndex]; rawTemp = hourData.temp; const weatherVi = hourData.weather_type_vi; const weatherTypeEn = WEATHER_MAPPING[weatherVi] || 'cloudy'; gameState.weather = { type: weatherTypeEn, name: weatherVi }; } else { rawTemp = currentConfig.tempScenario[hourIndex]; gameState.weather = { type: 'cloudy', name: 'Nhiều mây' }; } gameState.baseTemp = rawTemp; updateCurrentTemp(); }
+        function updateCurrentTemp() { let tempAdjustment = 0; if (gameState.isHeaterOn) tempAdjustment += HEATER_BONUS_TEMP; if (gameState.isFanOn) tempAdjustment += FAN_BONUS_TEMP; let finalTemp = gameState.baseTemp + tempAdjustment; if (gameState.isCurtainOpen) { finalTemp = (finalTemp + gameState.baseTemp) / 2; } gameState.currentTemp = Math.round(finalTemp); }
+        function setDeviceState(device, state) { if (gameState.gameOver) return; const config = { heater: { flag: 'isHeaterOn', cost: HEATER_INIT_COST, onMsg: '🔥 Đã BẬT SƯỞI!', offMsg: '🧊 Đã TẮT Sưởi.'}, fan: { flag: 'isFanOn', cost: FAN_INIT_COST, onMsg: '🌬️ Đã BẬT Quạt!', offMsg: '✖️ Đã TẮT Quạt.'}, curtain: { flag: 'isCurtainOpen', cost: CURTAIN_INIT_COST, onMsg: '☀️ Đã MỞ Rèm!', offMsg: '🌙 Đã ĐÓNG Rèm.'} }; const dev = config[device]; if (!dev) return; if (state && !gameState[dev.flag]) { if (gameState.money < dev.cost) { gameState.currentMessage = `Không đủ tiền (cần ${dev.cost})!`; } else { gameState.money -= dev.cost; gameState[dev.flag] = true; gameState.currentMessage = dev.onMsg; } } else if (!state && gameState[dev.flag]) { gameState[dev.flag] = false; gameState.currentMessage = dev.offMsg; } updateCurrentTemp(); updateAllUI(); }
+        function updatePlantStatus() { if (gameState.infectionCount >= MAX_INFECTION_COUNT) return { text: 'Nguy kịch', icon: '💀' }; if (gameState.infectionCount > 0) return { text: `Bị bệnh (${gameState.infectionCount}/${MAX_INFECTION_COUNT})`, icon: '🤒' }; if (gameState.currentTemp < currentConfig.plantMinTemp) return { text: 'Bị lạnh', icon: '🥶' }; if (gameState.currentTemp > currentConfig.plantMaxTemp) return { text: 'Quá nóng', icon: '🥵' }; if (gameState.stats.water < 30) return { text: 'Bị héo', icon: '🥀' }; if (gameState.isCurtainOpen && gameState.weather.type === 'rainy') return { text: 'Bị úng nước', icon: '🌧️'}; return { text: 'Tươi tốt', icon: '😊' }; }
+        function gameLoop() { if (gameState.gameOver) return; let primaryMessage = ''; if (gameState.isHeaterOn) gameState.money -= HEATER_HOURLY_COST; if (gameState.isFanOn) gameState.money -= FAN_HOURLY_COST; if (gameState.isCurtainOpen) { gameState.money -= CURTAIN_HOURLY_COST; const isDayTime = gameState.gameHour >= 6 && gameState.gameHour < 18; const isGoodWeather = ['sunny', 'perfect'].includes(gameState.weather.type); if (isDayTime && isGoodWeather) { gameState.stats.growth = Math.min(100, gameState.stats.growth + SUNLIGHT_GROWTH_BONUS); primaryMessage = `☀️ Cây nhận được ánh nắng, sinh trưởng tăng!`; } } let tempPenalty = 0; if (gameState.currentTemp < currentConfig.plantMinTemp) tempPenalty = currentConfig.plantMinTemp - gameState.currentTemp; else if (gameState.currentTemp > currentConfig.plantMaxTemp) tempPenalty = gameState.currentTemp - currentConfig.plantMaxTemp; if (tempPenalty > 0) gameState.stats.health = Math.max(0, gameState.stats.health - tempPenalty * 0.2); if (gameState.infectionCount > 0) gameState.stats.health = Math.max(0, gameState.stats.health - gameState.infectionCount * 3); let currentInfectionChance = (gameState.gameHour >= 20 || gameState.gameHour < 6) ? NIGHT_INFECTION_CHANCE : BASE_INFECTION_CHANCE; if (gameState.currentTemp < currentConfig.plantMinTemp && gameState.weather.type === 'rainy' && gameState.isCurtainOpen) { currentInfectionChance += COLD_WET_INFECTION_BONUS; if (!primaryMessage) primaryMessage = `☔ Cây bị lạnh và úng nước! Tỉ lệ mắc bệnh tăng vọt!`; } if (Math.random() < currentInfectionChance && gameState.infectionCount < MAX_INFECTION_COUNT) { gameState.infectionCount++; primaryMessage = `🔔 Cây đã mắc bệnh lần ${gameState.infectionCount}/${MAX_INFECTION_COUNT}! Cần phun thuốc!`; } let qualityLoss = 0; if (gameState.infectionCount > 0) qualityLoss += QUALITY_DEGRADATION_PER_EFFECT; if (gameState.stats.nutrition < 30) qualityLoss += QUALITY_DEGRADATION_PER_EFFECT; if (gameState.stats.water < 30) qualityLoss += QUALITY_DEGRADATION_PER_EFFECT; if (tempPenalty > 0) qualityLoss += QUALITY_DEGRADATION_PER_EFFECT; if (qualityLoss > 0) { gameState.stats.quality = Math.max(0, gameState.stats.quality - qualityLoss); if (!primaryMessage) primaryMessage = `⚠️ Chất lượng hoa màu giảm ${qualityLoss}% do điều kiện xấu!`; } gameState.currentMessage = primaryMessage || 'Mọi thứ đều ổn.'; ['nutrition', 'water', 'health', 'growth'].forEach(stat => { let decreaseAmount = currentConfig.statDecreaseRate; if(stat === 'water' && ['hot', 'sunny'].includes(gameState.weather.type)) decreaseAmount *= 1.5; gameState.stats[stat] = Math.max(0, gameState.stats[stat] - decreaseAmount); }); advanceGameHour(); updateAllUI(); }
+        function updateAllUI() { if (gameState.gameOver) return; const hourDisplay = gameState.gameHour.toString().padStart(2, '0'); gameTimeEl.textContent = `Thời gian: ${hourDisplay}:00`; dayDisplayEl.textContent = `Ngày: ${gameState.day}/${TOTAL_DAYS}`; moneyDisplayEl.textContent = `💰 Tiền: ${Math.round(gameState.money)}`; tempDisplayEl.textContent = `${gameState.currentTemp}°C`; tempDisplayEl.style.color = gameState.isHeaterOn ? '#FF5722' : (gameState.isFanOn ? '#03A9F4' : '#333'); const weatherIcons = {'cold': '❄️', 'rainy': '🌧️', 'windy': '💨', 'perfect': '🌈', 'sunny': '☀️', 'hot': '🔥', 'cloudy': '☁️'}; weatherIcon.textContent = weatherIcons[gameState.weather.type] || '☁️'; weatherText.textContent = gameState.weather.name; const newStatus = updatePlantStatus(); plantStatusIcon.textContent = newStatus.icon; plantStatusText.textContent = newStatus.text; plantElement.className = 'plant'; if (gameState.stats.health < 40 || gameState.infectionCount > 0 || gameState.stats.water < 30) plantElement.classList.add('wilting'); else if (gameState.stats.growth > 80) plantElement.classList.add('healthy'); Object.keys(gameState.stats).forEach(stat => { const value = Math.round(gameState.stats[stat]); const statEl = document.querySelector(`.${stat}`); if(statEl) { statEl.querySelector('.stat-fill').style.width = `${value}%`; statEl.querySelector('.stat-value').textContent = `${value}%`; } }); plantStarRatingEl.textContent = getStarRating(gameState.stats.quality); messageElement.textContent = gameState.currentMessage; updateButtons(); checkGameOver(); }
+        function updateButtons() { document.querySelector('[data-action="heatOn"]').disabled = gameState.isHeaterOn; document.querySelector('[data-action="heatOff"]').disabled = !gameState.isHeaterOn; document.querySelector('[data-action="fanOn"]').disabled = gameState.isFanOn; document.querySelector('[data-action="fanOff"]').disabled = !gameState.isFanOn; document.querySelector('[data-action="curtainOpen"]').disabled = gameState.isCurtainOpen; document.querySelector('[data-action="curtainClose"]').disabled = !gameState.isCurtainOpen; document.querySelectorAll('.actions .action-btn').forEach(button => { const action = button.dataset.action; const cost = actionCosts[action]; if (cost === undefined) return; let isDisabled = false; if (cost > 0 && cost > gameState.money) isDisabled = true; else { switch(action) { case 'fertilize': if(gameState.stats.nutrition > 95) isDisabled = true; break; case 'waterPlant': if(gameState.stats.water > 95) isDisabled = true; break; case 'spray': if(gameState.infectionCount === 0) isDisabled = true; break; case 'tend': if(gameState.stats.growth > 95) isDisabled = true; break; case 'sellProduce': if(gameState.stats.health < 40) isDisabled = true; break; } } button.disabled = isDisabled; }); }
+        function handleAction(action) { if (gameState.gameOver) return; const actionsConfig = { 'heatOn': () => setDeviceState('heater', true), 'heatOff': () => setDeviceState('heater', false), 'fanOn': () => setDeviceState('fan', true), 'fanOff': () => setDeviceState('fan', false), 'curtainOpen': () => setDeviceState('curtain', true), 'curtainClose': () => setDeviceState('curtain', false), 'exit': () => gameOver("Bạn đã quyết định thu hoạch sớm.", true, true, false), 'fertilize': () => applyStatChange('nutrition', 25, actionCosts.fertilize, 'Đã bón phân.'), 'waterPlant': () => applyStatChange('water', 30, actionCosts.waterPlant, 'Đã tưới nước.'), 'tend': () => applyStatChange('growth', 15, actionCosts.tend, 'Đã chăm sóc cây.'), 'sellProduce': () => { gameState.money -= actionCosts.sellProduce; gameState.currentMessage = `Bán nông sản thành công, kiếm được ${-actionCosts.sellProduce} tiền.`; }, 'spray': () => { if (gameState.money >= actionCosts.spray && gameState.infectionCount > 0) { gameState.money -= actionCosts.spray; gameState.infectionCount = Math.max(0, gameState.infectionCount - 1); gameState.stats.health = Math.min(100, gameState.stats.health + 20); gameState.currentMessage = `💊 Đã phun thuốc, cây khỏe hơn và giảm 1 mức bệnh!`; } } }; if (actionsConfig[action]) { actionsConfig[action](); updateAllUI(); } }
+        function applyStatChange(stat, value, cost, message) { if (gameState.money >= cost) { gameState.money -= cost; gameState.stats[stat] = Math.min(100, gameState.stats[stat] + value); gameState.currentMessage = message; } else { gameState.currentMessage = "Không đủ tiền!"; } }
+        document.querySelector('.container').addEventListener('click', (e) => { if (e.target.matches('.action-btn')) { handleAction(e.target.dataset.action); } });
+        restartButton.addEventListener('click', initGame);
+        initGame();
+    });
+</script>
+</body>
+</html>

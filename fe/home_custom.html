@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Mode - Home</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif}
+    body{
+      background-image: url('assets/overview.png'); /* ✅ đổi background */
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+    }
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35)}
+    .content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:28px}
+    .buttons{display:flex;gap:20px;align-items:center;justify-content:center}
+    .btn-large{min-width:220px;padding:22px 28px;border-radius:14px;border:none;background:rgba(255,255,255,0.92);box-shadow:0 6px 18px rgba(0,0,0,0.25);font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .btn-large:hover{filter:brightness(1.06);transform:translateY(-2px)}
+    .btn-emoji{font-size:2.2rem}
+    .back-btn{position:fixed;left:18px;top:18px;background:rgba(255,255,255,0.9);border:none;padding:8px 12px;border-radius:8px;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-weight:700}
+    @media (max-width:640px){.buttons{flex-direction:column}.btn-large{min-width:160px;padding:18px}}
+  </style>
+</head>
+<body>
+  <button class="back-btn" id="btn_back">⬅ Về Menu</button>
+  <div class="overlay" aria-hidden="true"></div>
+  <div class="content">
+    <h1 style="color:white;text-shadow:0 2px 12px rgba(0,0,0,0.6);">Chế Độ Tùy Chỉnh</h1>
+    <div class="buttons">
+      <button class="btn-large" id="btn_greenhouse">
+        <div class="btn-emoji">🌱</div>
+        <div>Greenhouse</div>
+      </button>
+
+      <button class="btn-large" id="btn_barn">
+        <div class="btn-emoji">🐄</div>
+        <div>Barn</div>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('btn_back').addEventListener('click', ()=>{
+      window.location.href = 'index.html';
+    });
+    document.getElementById('btn_greenhouse').addEventListener('click', ()=>{
+      window.location.href = 'plant.html';
+    });
+    document.getElementById('btn_barn').addEventListener('click', ()=>{
+      window.location.href = 'anima.html';
+    });
+  </script>
+</body>
+</html>
