@@ -62,6 +62,11 @@
       .then(res => res.text())
       .then(html => {
         document.getElementById("weather-container").innerHTML = html;
+
+        // THÊM: nạp script để fetch thời tiết từ API
+        const script = document.createElement("script");
+        script.src = "weather.js";
+        document.body.appendChild(script);
       });
 
     // điều hướng
@@ -75,5 +80,7 @@
 
   <script src="game-system.js"></script>
   <script src="script.js"></script>
+
+  
 </body>
 </html>
