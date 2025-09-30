@@ -1,13 +1,13 @@
-// Game System - Quản lý điểm, tiền, level, thời tiết
+
 class SmartFarmGame {
     constructor() {
         this.gameState = {
-            money: 100,        // Tiền ban đầu
-            level: 1,          // Level hiện tại
-            xp: 0,            // Experience points
-            difficulty: 'medium' // Độ khó
+            money: 100,
+            level: 1,
+            xp: 0,
+            difficulty: 'medium'
         };
-        
+
         this.weatherState = {
             temperature: 25,
             condition: 'sunny',
@@ -15,70 +15,68 @@ class SmartFarmGame {
             windSpeed: 5,
             windDirection: 'Bắc'
         };
-        
+
         this.init();
     }
-    
+
     init() {
         this.loadGameState();
         this.updateUI();
         this.startWeatherUpdates();
         this.setupGlobalFunctions();
     }
-    
+
     // Lưu trữ game state
     saveGameState() {
         localStorage.setItem('smartFarmGame', JSON.stringify(this.gameState));
     }
-    
+
     loadGameState() {
         const saved = localStorage.getItem('smartFarmGame');
         if (saved) {
             this.gameState = { ...this.gameState, ...JSON.parse(saved) };
         }
     }
-    
-    // Cập nhật UI
+
     updateUI() {
         const moneyEl = document.getElementById('money');
         const levelEl = document.getElementById('level');
         const xpEl = document.getElementById('xp');
-        
+
         if (moneyEl) moneyEl.textContent = this.gameState.money;
         if (levelEl) levelEl.textContent = this.gameState.level;
         if (xpEl) xpEl.textContent = this.gameState.xp;
     }
-    
-    // Lấy dữ liệu thời tiết thật từ API
+
     async updateWeather() {
         try {
             const response = await fetch('http://localhost:8000/weather/current');
             if (!response.ok) {
                 throw new Error('Không thể kết nối API');
             }
-            
+
             const data = await response.json();
             if (data.current_weather) {
                 const weather = data.current_weather;
-                
+
                 this.weatherState.temperature = weather.temperature;
                 this.weatherState.condition = this.mapWeatherCode(weather.weather_code);
                 this.weatherState.humidity = weather.precipitation;
                 this.weatherState.windSpeed = weather.wind_speed;
                 this.weatherState.windDirection = weather.wind_direction;
-                
+
                 console.log('Weather updated from API:', this.weatherState);
                 return true;
             }
         } catch (error) {
             console.error('Error fetching weather:', error);
         }
-        
+
         // Fallback weather nếu API không hoạt động
         this.useFallbackWeather();
         return false;
     }
-    
+
     mapWeatherCode(weatherCode) {
         if (weatherCode === 0 || weatherCode === 1) return 'sunny';
         if (weatherCode === 2 || weatherCode === 3) return 'cloudy';
@@ -87,33 +85,30 @@ class SmartFarmGame {
         if (weatherCode === 45 || weatherCode === 48) return 'foggy';
         return 'cloudy';
     }
-    
+
     useFallbackWeather() {
         const conditions = ['sunny', 'cloudy', 'rainy', 'stormy'];
         const randomCondition = conditions[Math.floor(Math.random() * conditions.length)];
-        
+
         this.weatherState.condition = randomCondition;
         this.weatherState.temperature = 20 + Math.random() * 20;
     }
-    
-    // Cập nhật thời tiết định kỳ
+
     startWeatherUpdates() {
-        // Cập nhật ngay lập tức
         this.updateWeather();
-        
-        // Cập nhật mỗi 30 giây
+
         setInterval(() => {
             this.updateWeather();
         }, 30000);
     }
-    
+
     // Tính điểm dựa trên hành động và thời tiết
     calculatePoints(action, module = 'general') {
         let basePoints = 10;
         let moneyEarned = 5;
         let penalty = false;
         let penaltyReason = "";
-        
+
         switch (module) {
             case 'greenhouse':
                 switch (action) {
@@ -169,7 +164,7 @@ class SmartFarmGame {
                         break;
                 }
                 break;
-                
+
             case 'barn':
                 switch (action) {
                     case 'feed_mixing':
@@ -245,18 +240,18 @@ class SmartFarmGame {
                 }
                 break;
         }
-        
+
         return { points: basePoints, money: moneyEarned, penalty: penalty, penaltyReason: penaltyReason };
     }
-    
+
     // Thêm điểm và tiền
     addReward(action, module = 'general') {
         const reward = this.calculatePoints(action, module);
-        
+
         // Đảm bảo không bị âm tiền hoặc XP
         this.gameState.money = Math.max(0, this.gameState.money + reward.money);
         this.gameState.xp = Math.max(0, this.gameState.xp + reward.points);
-        
+
         // Kiểm tra level up
         const xpNeeded = this.gameState.level * 100;
         if (this.gameState.xp >= xpNeeded) {
@@ -264,13 +259,13 @@ class SmartFarmGame {
             this.gameState.xp = 0;
             this.showNotification(`🎉 Level Up! Bạn đã lên level ${this.gameState.level}!`, 'warning');
         }
-        
+
         this.updateUI();
         this.saveGameState();
-        
+
         return reward;
     }
-    
+
     // Hiển thị thông báo
     showNotification(message, type = 'success') {
         // Xóa notification cũ
@@ -278,13 +273,13 @@ class SmartFarmGame {
         if (existing) {
             existing.remove();
         }
-        
+
         const notification = document.createElement('div');
         notification.className = `game-notification ${type}`;
         notification.textContent = message;
-        
+
         document.body.appendChild(notification);
-        
+
         setTimeout(() => {
             notification.style.animation = 'slideOutRight 0.3s ease';
             setTimeout(() => {
@@ -294,7 +289,7 @@ class SmartFarmGame {
             }, 300);
         }, 3000);
     }
-    
+
     // Setup các hàm global để các module khác có thể sử dụng
     setupGlobalFunctions() {
         window.gameSystem = this;
@@ -306,7 +301,7 @@ class SmartFarmGame {
 }
 
 // Khởi tạo game system khi DOM load xong
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     window.smartFarmGame = new SmartFarmGame();
 });
 

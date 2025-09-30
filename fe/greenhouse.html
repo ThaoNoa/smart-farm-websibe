@@ -42,10 +42,7 @@
       });
   </script>
 
-  <!-- GREENHOUSE title (bên phải) -->
   <div class="greenhouse-title"></div>
-
-  <!-- Button column -->
   <div class="button-group">
     <button id="btn_open_close_curtain" class="control-btn">
       <img src="assets/btn_open_close_curtain.png" alt="">
@@ -66,7 +63,6 @@
 
     <div class="light-overlay" id="lightOverlay"></div>
 
-    <!-- Popup thông báo -->
     <div class="noti-popup" id="notiPopup">
       <div class="noti-inner" id="notiMessage">Nội dung thông báo</div>
     </div>
@@ -76,7 +72,6 @@
       <button onclick="resetFertilizer()">Reset bón phân</button>
     </div>
 
-    <!-- Label noti cho Đèn Sưởi -->
     <div class="light-control" id="lightControl">
       <button class="close-btn" id="closeLightControl">×</button>
       <div class="light-inner">
@@ -104,12 +99,10 @@
   <script src="script.js"></script>
   <script src="greenhouse.js"></script>
   <script>
-    // Ensure back button navigates to previous page or index as fallback
     (function(){
       const btn = document.getElementById('btn_back_home');
       if(!btn) return;
       btn.addEventListener('click', function(e){
-        // Prefer history back if available
         try{
           if(window.history && window.history.length>1){
             window.history.back();

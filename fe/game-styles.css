@@ -1,6 +1,4 @@
-/* Game System Styles - Không ảnh hưởng đến UI gốc */
 
-/* ===== Game Stats Panel ===== */
 .game-stats-panel {
   position: fixed;
   top: 20px;
@@ -41,7 +39,6 @@
   text-shadow: 0 0 3px rgba(76, 175, 80, 0.5);
 }
 
-/* Game info tooltip */
 .game-info {
   position: absolute;
   bottom: -30px;

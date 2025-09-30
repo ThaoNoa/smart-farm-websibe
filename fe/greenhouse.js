@@ -60,14 +60,13 @@ const btnHeatingLight = document.getElementById("btn_heating_light");
 const lightOverlay = document.getElementById("lightOverlay");
 
 if (btnHeatingLight && lightOverlay) {
-  let mode = 0; // 0 = tắt, 1 = bình thường, 2 = mạnh
+  let mode = 0; 
 
   btnHeatingLight.addEventListener("click", async () => {
     let action = "";
     let message = "";
     
     if (mode === 0) {
-      // Bật ở mức bình thường
       lightOverlay.style.display = "block";
       lightOverlay.style.opacity = 0.2;
       mode = 1;
